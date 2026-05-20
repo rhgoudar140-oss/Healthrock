@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>HealthRock 🪨</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060612;--bg2:#0d0d20;--bg3:#12122a;
+  --card:rgba(255,255,255,0.04);--card2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);
+  --red:#ff4060;--orange:#ff7040;--yellow:#ffc840;
+  --green:#00e87a;--blue:#00c8ff;--purple:#a855f7;
+  --text:#fff;--text2:rgba(255,255,255,0.55);--text3:rgba(255,255,255,0.3);
+  --r:18px;--r2:12px;--r3:8px;
+  --ff:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);max-width:430px;margin:0 auto;position:relative;overflow:hidden}
+
+/* SCROLLABLE AREA */
+#app{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.screens{flex:1;overflow:hidden;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:12px 12px 90px;display:none;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block}
+
+/* HEADER */
+.header{background:rgba(6,6,18,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--red),var(--orange));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 18px rgba(255,64,96,0.4)}
+.logo-text{font-family:var(--ff);font-size:18px;font-weight:900;background:linear-gradient(90deg,var(--red),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:8px;color:var(--text3);letter-spacing:2px;font-family:var(--ff);margin-top:-2px}
+.header-right{display:flex;gap:6px;align-items:center}
+.badge{padding:3px 9px;border-radius:8px;font-size:11px;font-weight:700;font-family:var(--ff)}
+.badge-red{background:rgba(255,64,96,0.15);border:1px solid rgba(255,64,96,0.3);color:var(--red)}
+.badge-green{background:rgba(0,232,122,0.12);border:1px solid rgba(0,232,122,0.25);color:var(--green)}
+
+/* BOTTOM NAV */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(6,6,18,0.97);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:100;flex-shrink:0}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:4px 0;transition:all .2s}
+.nav-icon{font-size:19px;transition:all .2s;filter:grayscale(1) opacity(.3)}
+.nav-label{font-size:8px;font-weight:700;color:var(--text3);letter-spacing:.5px;font-family:var(--ff);transition:all .2s}
+.nav-btn.active .nav-icon{filter:none;transform:scale(1.2)}
+.nav-btn.active .nav-label{color:var(--red)}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:11px}
+.card-accent{background:rgba(255,64,96,0.06);border-color:rgba(255,64,96,0.18)}
+.card-green{background:rgba(0,232,122,0.05);border-color:rgba(0,232,122,0.15)}
+.card-blue{background:rgba(0,200,255,0.05);border-color:rgba(0,200,255,0.15)}
+.card-yellow{background:rgba(255,200,64,0.05);border-color:rgba(255,200,64,0.15)}
+.card-purple{background:rgba(168,85,247,0.05);border-color:rgba(168,85,247,0.15)}
+
+.section-title{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.card-title{font-family:var(--ff);font-size:13px;font-weight:700;margin-bottom:8px}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:11px}
+
+/* STAT CARD */
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px}
+.stat-icon{font-size:22px;margin-bottom:6px}
+.stat-val{font-family:var(--ff);font-size:22px;font-weight:900}
+.stat-unit{font-size:9px;color:var(--text3);margin-top:1px}
+.stat-label{font-size:9px;color:var(--text2);margin-top:3px}
+
+/* PROGRESS BAR */
+.pbar{height:7px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin:8px 0}
+.pbar-fill{height:100%;border-radius:99px;transition:width .5s ease}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:var(--r2);font-weight:700;font-size:13px;font-family:var(--ff);cursor:pointer;border:none;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;box-shadow:0 4px 16px rgba(255,64,96,0.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,64,96,0.4)}
+.btn-ghost{background:rgba(255,255,255,0.06);border:1px solid var(--border2);color:var(--text2)}
+.btn-green{background:rgba(0,232,122,0.15);border:1px solid rgba(0,232,122,0.3);color:var(--green)}
+.btn-red{background:rgba(255,64,96,0.15);border:1px solid rgba(255,64,96,0.3);color:var(--red)}
+.btn-sm{padding:6px 14px;font-size:11px;border-radius:var(--r3)}
+.btn-full{width:100%}
+
+/* PILL FILTER */
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pill{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:700;font-family:var(--ff);cursor:pointer;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:var(--text3);transition:all .2s}
+.pill.active{background:rgba(255,64,96,0.18);border-color:rgba(255,64,96,0.4);color:var(--red)}
+
+/* INPUT */
+.input{width:100%;padding:11px 14px;border-radius:var(--r2);background:rgba(255,255,255,0.06);border:1px solid var(--border2);color:#fff;font-size:13px;font-family:var(--fb);outline:none;transition:all .2s}
+.input:focus{border-color:rgba(255,64,96,0.4);background:rgba(255,255,255,0.08)}
+.input::placeholder{color:var(--text3)}
+
+/* TIMER BIG */
+.timer-display{font-family:var(--ff);font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-2px}
+
+/* FOOD ITEM */
+.food-item{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.food-item:last-child{border-bottom:none}
+.food-emoji{font-size:26px;width:36px;text-align:center}
+.food-info{flex:1}
+.food-name{font-size:13px;font-weight:600}
+.food-sub{font-size:10px;color:var(--text3);margin-top:1px}
+.food-cal{font-size:12px;font-weight:700;color:var(--yellow)}
+.food-add{background:rgba(0,232,122,0.12);border:1px solid rgba(0,232,122,0.25);border-radius:8px;color:var(--green);width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:700;flex-shrink:0}
+
+/* LOG ITEM */
+.log-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.log-remove{background:rgba(255,64,96,0.12);border:1px solid rgba(255,64,96,0.2);border-radius:6px;color:var(--red);width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;flex-shrink:0}
+
+/* RUN / WORKOUT PLAN */
+.plan-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s}
+.plan-card:hover{background:var(--card2);border-color:rgba(255,64,96,0.2)}
+.plan-emoji{font-size:30px;width:44px;text-align:center}
+.plan-info{flex:1}
+.plan-name{font-size:14px;font-weight:700;font-family:var(--ff)}
+.plan-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.plan-meta{display:flex;gap:10px;margin-top:5px}
+.plan-tag{font-size:10px;font-weight:600}
+
+/* TIP CARD */
+.tip-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:all .3s}
+.tip-header{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+.tip-icon-wrap{width:44px;height:44px;border-radius:12px;background:rgba(255,112,64,0.12);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tip-body{padding:0 14px 14px;display:none}
+.tip-body.open{display:block}
+.tip-how{background:rgba(255,255,255,0.03);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:11px;color:var(--text2);line-height:1.8}
+.tip-how b{color:var(--green)}
+
+/* WATER GLASS */
+.glass-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.glass-btn{aspect-ratio:1;border-radius:12px;font-size:24px;cursor:pointer;background:rgba(255,255,255,0.04);border:2px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.glass-btn.filled{background:rgba(0,200,255,0.18);border-color:rgba(0,200,255,0.4)}
+
+/* BMI RESULT */
+.bmi-result{border-radius:var(--r2);padding:16px;text-align:center;margin-top:12px}
+.bmi-num{font-family:var(--ff);font-size:48px;font-weight:900}
+.bmi-cat{font-size:14px;font-weight:700;margin-top:4px}
+
+/* ACHIEVEMENT */
+.ach-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.ach-icon{font-size:26px;width:40px;text-align:center}
+.ach-info{flex:1}
+.ach-title{font-size:13px;font-weight:600}
+.ach-sub{font-size:10px;color:var(--text3);margin-top:1px}
+.ach-star{font-size:18px}
+
+/* COUNTER BUTTONS */
+.counter{display:flex;align-items:center;gap:12px}
+.counter-btn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:700;border:none;transition:all .2s}
+.counter-minus{background:rgba(255,64,96,0.15);border:1px solid rgba(255,64,96,0.3);color:var(--red)}
+.counter-plus{background:rgba(0,232,122,0.15);border:1px solid rgba(0,232,122,0.3);color:var(--green)}
+.counter-val{font-family:var(--ff);font-size:28px;font-weight:900;min-width:50px;text-align:center}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;display:none}
+.modal-overlay.open{display:flex}
+.modal{background:#131328;border:1px solid var(--border2);border-radius:22px;padding:24px;width:100%;max-width:360px;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* RANGE */
+input[type=range]{width:100%;accent-color:var(--purple);cursor:pointer}
+
+/* MOOD */
+.mood-row{display:flex;gap:8px}
+.mood-btn{flex:1;padding:9px 0;border-radius:10px;font-size:22px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:all .2s}
+.mood-btn.active{background:rgba(255,64,96,0.18);border-color:var(--red)}
+
+/* SCHEDULE ROW */
+.sched-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer}
+.sched-row:last-child{border-bottom:none}
+.sched-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* UTILS */
+.flex{display:flex;align-items:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}
+.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}
+.text-center{text-align:center}
+.text-red{color:var(--red)}.text-green{color:var(--green)}.text-yellow{color:var(--yellow)}.text-blue{color:var(--blue)}.text-orange{color:var(--orange)}.text-purple{color:var(--purple)}
+.fw7{font-weight:700}.fw9{font-weight:900}
+.ff{font-family:var(--ff)}
+.f9{font-size:9px}.f10{font-size:10px}.f11{font-size:11px}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}
+.text2{color:var(--text2)}.text3{color:var(--text3)}
+
+/* BG BLOBS */
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+.blob1{top:-120px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(255,64,96,.07),transparent 70%)}
+.blob2{bottom:80px;left:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(0,200,255,.06),transparent 70%)}
+
+/* WORKOUT ITEM */
+.wo-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:9px}
+.wo-header{display:flex;align-items:center;gap:12px}
+.wo-icon{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.wo-level{font-size:9px;font-weight:700;padding:3px 8px;border-radius:99px}
+
+/* HISTORY */
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+
+/* GLOW TEXT */
+.glow-red{text-shadow:0 0 20px rgba(255,64,96,.5)}
+.glow-green{text-shadow:0 0 20px rgba(0,232,122,.4)}
+
+/* ACTIVE TIMER CARD */
+.timer-card{background:linear-gradient(135deg,rgba(255,64,96,.12),rgba(255,112,64,.08));border:1px solid rgba(255,64,96,.25);border-radius:var(--r);padding:18px;text-align:center;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<div id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🪨</div>
+      <div>
+        <div class="logo-text">HealthRock</div>
+        <div class="logo-sub">YOUR FITNESS PARTNER</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="badge badge-red" id="hdr-streak">🔥7d</div>
+      <div class="badge badge-green" id="hdr-hr">❤️72</div>
+    </div>
+  </div>
+
+  <!-- SCREENS -->
+  <div class="screens">
+
+    <!-- ═══════ HOME ═══════ -->
+    <div class="screen active" id="s-home">
+
+      <!-- MOOD -->
+      <div class="card mb12">
+        <div class="card-title ff">😊 ಇಂದು ಹೇಗಿದ್ದೀರಿ? · How are you feeling?</div>
+        <div class="mood-row" id="mood-row">
+          <button class="mood-btn" data-mood="Tired" onclick="setMood(this)">😴</button>
+          <button class="mood-btn" data-mood="Okay" onclick="setMood(this)">😐</button>
+          <button class="mood-btn" data-mood="Good" onclick="setMood(this)">😊</button>
+          <button class="mood-btn" data-mood="Great" onclick="setMood(this)">🤩</button>
+          <button class="mood-btn" data-mood="Strong" onclick="setMood(this)">💪</button>
+        </div>
+        <div id="mood-label" class="f11 text-orange mt8 text-center fw7" style="display:none"></div>
+      </div>
+
+      <!-- STATS 2x2 -->
+      <div class="grid2">
+        <div class="stat" style="border-color:rgba(255,200,64,.2)">
+          <div class="stat-icon">🍽️</div>
+          <div class="stat-val text-yellow ff" id="h-cal-eaten">0</div>
+          <div class="stat-unit">kcal</div>
+          <div class="stat-label">Calories Eaten · ತಿಂದ</div>
+        </div>
+        <div class="stat" style="border-color:rgba(255,64,96,.2)">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-val text-red ff" id="h-cal-burned">0</div>
+          <div class="stat-unit">kcal</div>
+          <div class="stat-label">Calories Burned · ಸುಟ್ಟ</div>
+        </div>
+        <div class="stat" style="border-color:rgba(0,200,255,.2)">
+          <div class="stat-icon">💧</div>
+          <div class="stat-val text-blue ff" id="h-water">0/8</div>
+          <div class="stat-unit">glasses · ಲೋಟ</div>
+          <div class="stat-label">Water Intake</div>
+        </div>
+        <div class="stat" style="border-color:rgba(0,232,122,.2)">
+          <div class="stat-icon">👟</div>
+          <div class="stat-val text-green ff" id="h-steps">6,842</div>
+          <div class="stat-unit">steps · ಹೆಜ್ಜೆ</div>
+          <div class="stat-label">Steps Today</div>
+        </div>
+      </div>
+
+      <!-- NET CALORIES -->
+      <div class="card card-yellow">
+        <div class="flex-between mb8">
+          <span class="ff f13 fw7 text-yellow">⚖️ Net Calories · ನಿವ್ವಳ</span>
+          <span class="ff fw9 f14" id="h-net">0 kcal</span>
+        </div>
+        <div class="pbar"><div class="pbar-fill" id="h-net-bar" style="width:0%;background:linear-gradient(to right,var(--yellow),var(--orange))"></div></div>
+        <div class="f10 text3 flex-between mt8">
+          <span>0</span><span id="h-net-label" class="text-yellow fw7">Goal: 2000 kcal</span><span>2000</span>
+        </div>
+      </div>
+
+      <!-- SLEEP -->
+      <div class="card card-purple">
+        <div class="flex-between mb8">
+          <span class="ff f13 fw7 text-purple">😴 Sleep Tracker · ನಿದ್ರೆ</span>
+          <span class="ff fw9 f14 text-purple" id="h-sleep-val">7h</span>
+        </div>
+        <input type="range" min="4" max="12" step="0.5" value="7" oninput="setSleep(this.value)"/>
+        <div class="f11 fw7 text-center mt8" id="h-sleep-label" style="color:var(--green)">✓ Great sleep! ಚೆನ್ನಾಗಿ ಮಲಗಿದ್ದೀರಿ</div>
+      </div>
+
+      <!-- STEPS -->
+      <div class="card card-green">
+        <div class="flex-between mb8">
+          <span class="ff f13 fw7 text-green">👟 Steps Goal · ಹೆಜ್ಜೆ</span>
+          <span class="ff f11 fw7 text-green" id="h-steps-lbl">6,842/10,000</span>
+        </div>
+        <div class="pbar"><div class="pbar-fill" id="h-steps-bar" style="width:68%;background:linear-gradient(to right,var(--green),var(--blue))"></div></div>
+        <div class="flex gap6 mt10">
+          <button class="btn btn-green btn-sm" style="flex:1" onclick="addSteps(500)">+500</button>
+          <button class="btn btn-green btn-sm" style="flex:1" onclick="addSteps(1000)">+1,000</button>
+          <button class="btn btn-green btn-sm" style="flex:1" onclick="addSteps(2000)">+2,000</button>
+        </div>
+      </div>
+
+      <!-- DAILY SCHEDULE -->
+      <div class="card">
+        <div class="ff f13 fw7 text-orange mb12">💡 ಇಂದಿನ ವೇಳಾಪಟ್ಟಿ · Daily Schedule</div>
+        <div id="sched-list"></div>
+        <button class="btn btn-ghost btn-sm btn-full mt10" onclick="goTo('tips')">View All Tips & Timers →</button>
+      </div>
+    </div>
+
+    <!-- ═══════ FOOD ═══════ -->
+    <div class="screen" id="s-food">
+      <!-- MACRO SUMMARY -->
+      <div class="card card-yellow">
+        <div class="grid3" style="margin-bottom:8px">
+          <div class="text-center">
+            <div class="ff fw9 f14 text-yellow" id="f-cal">0</div>
+            <div class="f9 text3">kcal</div>
+            <div class="f9 text2">Calories</div>
+          </div>
+          <div class="text-center">
+            <div class="ff fw9 f14 text-red" id="f-prot">0g</div>
+            <div class="f9 text3">protein</div>
+            <div class="f9 text2">Protein</div>
+          </div>
+          <div class="text-center">
+            <div class="ff fw9 f14 text-green" id="f-carb">0g</div>
+            <div class="f9 text3">carbs</div>
+            <div class="f9 text2">Carbs</div>
+          </div>
+        </div>
+        <div class="pbar"><div class="pbar-fill" id="f-bar" style="width:0%;background:linear-gradient(to right,var(--yellow),var(--orange))"></div></div>
+        <div class="flex-between f10 text3 mt6">
+          <span>0</span><span id="f-goal-lbl" class="text-yellow fw7">Goal: 2000 kcal</span><span>2000</span>
+        </div>
+      </div>
+
+      <!-- FOOD LOG -->
+      <div class="card" id="food-log-card" style="display:none">
+        <div class="ff f13 fw7 text-green mb8">📋 Today's Log · ಇಂದಿನ ಆಹಾರ</div>
+        <div id="food-log-list"></div>
+      </div>
+
+      <!-- SEARCH -->
+      <input class="input mb12" type="text" placeholder="🔍 Search food... ಆಹಾರ ಹುಡುಕಿ" id="food-search" oninput="renderFoodList()"/>
+      <div class="pills" id="meal-pills">
+        <div class="pill active" onclick="setMealFilter('All',this)">All</div>
+        <div class="pill" onclick="setMealFilter('Breakfast',this)">🌅 Breakfast</div>
+        <div class="pill" onclick="setMealFilter('Lunch',this)">☀️ Lunch</div>
+        <div class="pill" onclick="setMealFilter('Snack',this)">🍎 Snack</div>
+        <div class="pill" onclick="setMealFilter('Dinner',this)">🌙 Dinner</div>
+      </div>
+      <div id="food-list"></div>
+    </div>
+
+    <!-- ═══════ RUN ═══════ -->
+    <div class="screen" id="s-run">
+      <!-- ACTIVE RUN -->
+      <div id="run-active" style="display:none">
+        <div class="timer-card">
+          <div class="f12 text2 mb6" id="run-plan-name">🌅 Morning Walk</div>
+          <div class="timer-display text-red glow-red" id="run-timer">00:00</div>
+          <div class="grid3 mt12" style="margin-bottom:12px">
+            <div class="text-center">
+              <div class="ff fw9 f14 text-green" id="run-dist">0.00</div>
+              <div class="f10 text3">km</div>
+            </div>
+            <div class="text-center">
+              <div class="ff fw9 f14 text-yellow" id="run-kcal">0</div>
+              <div class="f10 text3">kcal</div>
+            </div>
+            <div class="text-center">
+              <div class="ff fw9 f14 text-blue" id="run-pace">0.0</div>
+              <div class="f10 text3">km/min</div>
+            </div>
+          </div>
+          <div class="pbar"><div class="pbar-fill" id="run-prog" style="width:0%;background:linear-gradient(to right,var(--red),var(--orange))"></div></div>
+          <div class="flex gap10 mt12" style="justify-content:center">
+            <button class="btn btn-red" id="run-play-btn" onclick="toggleRun()">▶ Start</button>
+            <button class="btn btn-ghost" onclick="stopRun()">✕ Stop</button>
+          </div>
+        </div>
+        <div id="run-done-msg" style="display:none" class="card card-green text-center">
+          <div class="f20 fw9 text-green ff mb8">🎉 Run Complete! ಓಟ ಮುಗಿಯಿತು!</div>
+          <button class="btn btn-green" onclick="finishRun()">✓ Done</button>
+        </div>
+      </div>
+
+      <!-- PLANS -->
+      <div id="run-plans">
+        <div class="section-title">🏃 Choose Run Plan · ಓಟದ ಯೋಜನೆ</div>
+        <div id="run-plan-list"></div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="card" id="run-hist-card" style="display:none">
+        <div class="ff f13 fw7 text-red mb10">📊 Run History · ಓಟದ ಇತಿಹಾಸ</div>
+        <div id="run-hist-list"></div>
+      </div>
+
+      <!-- TIPS -->
+      <div class="card card-accent mt10">
+        <div class="ff f13 fw7 text-orange mb10">💡 Running Tips · ಸಲಹೆ</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="f12">• <span class="text2">Warm up 5 min before running · </span><span class="text3">ಓಟ ಮೊದಲು ವಾರ್ಮ್ ಅಪ್</span></div>
+          <div class="f12">• <span class="text2">Land on midfoot, not heel · </span><span class="text3">ಮಧ್ಯ ಪಾದದಲ್ಲಿ ಓಡಿ</span></div>
+          <div class="f12">• <span class="text2">Breathe rhythmically · </span><span class="text3">ಲಯಬದ್ಧವಾಗಿ ಉಸಿರಾಡಿ</span></div>
+          <div class="f12">• <span class="text2">Drink water every 15 min · </span><span class="text3">ಪ್ರತಿ 15 ನಿಮಿಷಕ್ಕೆ ನೀರು</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ WORKOUT ═══════ -->
+    <div class="screen" id="s-workout">
+      <!-- ACTIVE WORKOUT TIMER -->
+      <div id="wo-active" style="display:none">
+        <div class="timer-card">
+          <div class="f13 fw7 mb6" id="wo-active-name">💪 Push Ups</div>
+          <div class="timer-display" id="wo-timer" style="color:var(--red)">00:00</div>
+          <div class="flex gap10 mt12" style="justify-content:center">
+            <button class="btn" id="wo-play-btn" onclick="toggleWo()" style="background:rgba(255,64,96,.2);border:1px solid var(--red);color:var(--red)">⏸ Pause</button>
+            <button class="btn btn-ghost" onclick="stopWo()">✕ Cancel</button>
+          </div>
+        </div>
+        <div id="wo-done-msg" style="display:none" class="card card-green text-center">
+          <div class="f16 fw9 text-green ff mb8">✅ Done! ಮುಗಿಯಿತು! </div>
+          <div class="f12 text2 mb10" id="wo-done-cal"></div>
+          <button class="btn btn-green" onclick="closeWo()">Close</button>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="grid2">
+        <div class="stat" style="border-color:rgba(255,64,96,.2)">
+          <div class="stat-icon">✅</div>
+          <div class="stat-val text-red ff" id="wo-done-count">0/8</div>
+          <div class="stat-label">Done · ಮುಗಿಸಿದ</div>
+        </div>
+        <div class="stat" style="border-color:rgba(255,200,64,.2)">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-val text-yellow ff" id="wo-total-cal">0</div>
+          <div class="stat-label">kcal Burned</div>
+        </div>
+      </div>
+
+      <!-- FILTER -->
+      <div class="pills">
+        <div class="pill active" onclick="setWoFilter('All',this)">All</div>
+        <div class="pill" onclick="setWoFilter('Beginner',this)">🟢 Beginner</div>
+        <div class="pill" onclick="setWoFilter('Intermediate',this)">🟡 Intermediate</div>
+        <div class="pill" onclick="setWoFilter('Advanced',this)">🔴 Advanced</div>
+      </div>
+
+      <div id="wo-list"></div>
+    </div>
+
+    <!-- ═══════ TIPS ═══════ -->
+    <div class="screen" id="s-tips">
+      <div class="card card-accent mb12 text-center">
+        <div class="ff f13 fw7 text-orange">💡 Daily Health Schedule · ದೈನಂದಿನ ಆರೋಗ್ಯ ವೇಳಾಪಟ್ಟಿ</div>
+        <div class="f11 text3 mt6">Tap any tip → expand → start timer!</div>
+      </div>
+      <div id="tips-list"></div>
+    </div>
+
+    <!-- ═══════ TOOLS ═══════ -->
+    <div class="screen" id="s-tools">
+
+      <!-- WATER -->
+      <div class="card card-blue">
+        <div class="ff f13 fw7 text-blue mb10">💧 Water Tracker · ನೀರು</div>
+        <div class="text-center mb10">
+          <div class="ff fw9" style="font-size:42px;color:var(--blue)" id="t-water">0/8</div>
+          <div class="f11 text3">glasses · ಲೋಟ</div>
+        </div>
+        <div class="pbar"><div class="pbar-fill" id="t-water-bar" style="width:0%;background:linear-gradient(to right,var(--blue),var(--green))"></div></div>
+        <div class="glass-grid" id="glass-grid"></div>
+        <div class="f12 fw7 text-center text-green mt4" id="t-water-msg" style="display:none">🎉 Goal achieved! ಗುರಿ ಸಾಧಿಸಿದ್ದೀರಿ!</div>
+      </div>
+
+      <!-- BMI -->
+      <div class="card card-yellow">
+        <div class="ff f13 fw7 text-yellow mb12">⚖️ BMI Calculator · ಬಿಎಂಐ</div>
+        <div class="grid2">
+          <div>
+            <div class="f11 text3 mb8">Weight (kg) · ತೂಕ</div>
+            <div class="counter">
+              <button class="counter-btn counter-minus" onclick="adjBmi('w',-1)">−</button>
+              <div class="counter-val text-orange" id="bmi-w">72</div>
+              <button class="counter-btn counter-plus" onclick="adjBmi('w',1)">+</button>
+            </div>
+          </div>
+          <div>
+            <div class="f11 text3 mb8">Height (cm) · ಎತ್ತರ</div>
+            <div class="counter">
+              <button class="counter-btn counter-minus" onclick="adjBmi('h',-1)">−</button>
+              <div class="counter-val text-orange" id="bmi-h">170</div>
+              <button class="counter-btn counter-plus" onclick="adjBmi('h',1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="bmi-result" id="bmi-result">
+          <div class="f11 text3">Your BMI · ನಿಮ್ಮ ಬಿಎಂಐ</div>
+          <div class="bmi-num ff" id="bmi-num">24.9</div>
+          <div class="bmi-cat" id="bmi-cat">Normal · ಸಾಮಾನ್ಯ</div>
+        </div>
+        <div class="grid2 mt10">
+          <div class="f10 p6" style="background:rgba(0,200,255,.1);border-radius:8px;padding:6px 8px"><span style="color:var(--blue);font-weight:700">Underweight</span><br/>&lt;18.5</div>
+          <div class="f10" style="background:rgba(0,232,122,.1);border-radius:8px;padding:6px 8px"><span style="color:var(--green);font-weight:700">Normal</span><br/>18.5–25</div>
+          <div class="f10" style="background:rgba(255,200,64,.1);border-radius:8px;padding:6px 8px"><span style="color:var(--yellow);font-weight:700">Overweight</span><br/>25–30</div>
+          <div class="f10" style="background:rgba(255,64,96,.1);border-radius:8px;padding:6px 8px"><span style="color:var(--red);font-weight:700">Obese</span><br/>&gt;30</div>
+        </div>
+      </div>
+
+      <!-- CALORIE NEEDS -->
+      <div class="card">
+        <div class="ff f13 fw7 text-yellow mb12">🍽️ Daily Calorie Need · ದೈನಂದಿನ ಕ್ಯಾಲರಿ</div>
+        <div class="hist-item">
+          <div><div class="f13 fw6">Weight Loss · ತೂಕ ಇಳಿಸಲು</div></div>
+          <div class="ff fw9 f14 text-red" id="cal-lose">0 kcal</div>
+        </div>
+        <div class="hist-item">
+          <div><div class="f13 fw6">Maintain · ಕಾಪಾಡಲು</div></div>
+          <div class="ff fw9 f14 text-green" id="cal-maint">0 kcal</div>
+        </div>
+        <div class="hist-item" style="border:none">
+          <div><div class="f13 fw6">Muscle Gain · ಮಾಂಸಖಂಡ ಬೆಳೆಸಲು</div></div>
+          <div class="ff fw9 f14 text-yellow" id="cal-gain">0 kcal</div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="card">
+        <div class="ff f13 fw7 text-yellow mb10">🏅 Achievements · ಸಾಧನೆಗಳು</div>
+        <div id="ach-list"></div>
+      </div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- BOTTOM NAV -->
+  <div class="nav">
+    <button class="nav-btn active" onclick="goTo('home')" id="nb-home">
+      <div class="nav-icon">🏠</div><div class="nav-label">Home</div>
+    </button>
+    <button class="nav-btn" onclick="goTo('food')" id="nb-food">
+      <div class="nav-icon">🍽️</div><div class="nav-label">Food</div>
+    </button>
+    <button class="nav-btn" onclick="goTo('run')" id="nb-run">
+      <div class="nav-icon">🏃</div><div class="nav-label">Run</div>
+    </button>
+    <button class="nav-btn" onclick="goTo('workout')" id="nb-workout">
+      <div class="nav-icon">💪</div><div class="nav-label">Workout</div>
+    </button>
+    <button class="nav-btn" onclick="goTo('tips')" id="nb-tips">
+      <div class="nav-icon">💡</div><div class="nav-label">Tips</div>
+    </button>
+    <button class="nav-btn" onclick="goTo('tools')" id="nb-tools">
+      <div class="nav-icon">🛠️</div><div class="nav-label">Tools</div>
+    </button>
+  </div>
+</div>
+
+<!-- ADD FOOD MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div style="font-size:44px;text-align:center;margin-bottom:8px" id="modal-emoji">🍚</div>
+    <div class="ff fw9 f14 text-center mb4" id="modal-name">Idli</div>
+    <div class="f12 text3 text-center mb14" id="modal-info">39 kcal per piece</div>
+    <div class="f12 text2 text-center mb8">Quantity · ಪ್ರಮಾಣ</div>
+    <div class="counter" style="justify-content:center;margin-bottom:12px">
+      <button class="counter-btn counter-minus" onclick="adjQty(-0.5)">−</button>
+      <div class="counter-val text-green" id="modal-qty">1</div>
+      <button class="counter-btn counter-plus" onclick="adjQty(0.5)">+</button>
+    </div>
+    <div class="ff fw9 f14 text-yellow text-center mb14" id="modal-total">= 39 kcal</div>
+    <div class="flex gap10">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="confirmAdd()">✓ Add Food</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────────────────
+const FOODS=[
+  {id:1,n:"Idli",k:"ಇಡ್ಲಿ",cal:39,p:2,c:8,f:0.2,e:"🍚",t:"Breakfast",s:"1 piece"},
+  {id:2,n:"Dosa",k:"ದೋಸೆ",cal:133,p:3,c:25,f:3,e:"🥞",t:"Breakfast",s:"1 piece"},
+  {id:3,n:"Poha",k:"ಅವಲಕ್ಕಿ",cal:120,p:3,c:24,f:2,e:"🍽️",t:"Breakfast",s:"1 bowl"},
+  {id:4,n:"Egg",k:"ಮೊಟ್ಟೆ",cal:78,p:6,c:0.6,f:5,e:"🥚",t:"Breakfast",s:"1 piece"},
+  {id:5,n:"Upma",k:"ಉಪ್ಮಾ",cal:150,p:4,c:28,f:3,e:"🫕",t:"Breakfast",s:"1 bowl"},
+  {id:6,n:"Ragi Mudde",k:"ರಾಗಿ ಮುದ್ದೆ",cal:150,p:3,c:32,f:0.5,e:"🟤",t:"Lunch",s:"1 ball"},
+  {id:7,n:"Dal Rice",k:"ಅನ್ನ ಸಾಂಬಾರ್",cal:200,p:8,c:40,f:2,e:"🍛",t:"Lunch",s:"1 plate"},
+  {id:8,n:"Curd Rice",k:"ಮೊಸರನ್ನ",cal:180,p:5,c:35,f:3,e:"🫙",t:"Lunch",s:"1 bowl"},
+  {id:9,n:"Chapati",k:"ಚಪಾತಿ",cal:120,p:3,c:25,f:1,e:"🫓",t:"Dinner",s:"1 piece"},
+  {id:10,n:"Palak Sabzi",k:"ಪಾಲಕ್ ಸಬ್ಜಿ",cal:90,p:4,c:12,f:3,e:"🥬",t:"Dinner",s:"1 bowl"},
+  {id:11,n:"Sambar",k:"ಸಾಂಬಾರ್",cal:80,p:4,c:14,f:2,e:"🥣",t:"Dinner",s:"1 bowl"},
+  {id:12,n:"Banana",k:"ಬಾಳೆಹಣ್ಣು",cal:89,p:1,c:23,f:0.3,e:"🍌",t:"Snack",s:"1 piece"},
+  {id:13,n:"Buttermilk",k:"ಮಜ್ಜಿಗೆ",cal:40,p:3,c:5,f:1,e:"🥛",t:"Snack",s:"1 glass"},
+  {id:14,n:"Peanuts",k:"ಶೇಂಗಾ",cal:166,p:7,c:6,f:14,e:"🥜",t:"Snack",s:"30g"},
+  {id:15,n:"Apple",k:"ಸೇಬು",cal:95,p:0.5,c:25,f:0.3,e:"🍎",t:"Snack",s:"1 piece"},
+];
+
+const RUN_PLANS=[
+  {id:1,n:"Morning Walk",k:"ಬೆಳಗಿನ ನಡಿಗೆ",dur:1800,dist:3,cal:150,e:"🌅",lv:"Beginner",desc:"Brisk walking 30 min"},
+  {id:2,n:"Beginner Run",k:"ಆರಂಭಿಕ ಓಟ",dur:1200,dist:2,cal:120,e:"🐢",lv:"Beginner",desc:"Walk 1min, Run 1min ×10"},
+  {id:3,n:"Easy Jog",k:"ಸಾಮಾನ್ಯ ಜಾಗ್",dur:1800,dist:4,cal:220,e:"🏃",lv:"Intermediate",desc:"Slow steady jog 30 min"},
+  {id:4,n:"5K Run",k:"5ಕೆಎಂ ಓಟ",dur:2400,dist:5,cal:300,e:"🔥",lv:"Intermediate",desc:"Run 5km at steady pace"},
+  {id:5,n:"Speed Run",k:"ವೇಗ ಓಟ",dur:1800,dist:6,cal:400,e:"⚡",lv:"Advanced",desc:"Fast 6km with sprints"},
+];
+
+const WORKOUTS=[
+  {id:1,n:"Push Ups",k:"ಪುಶ್ ಅಪ್ಸ್",sets:3,reps:15,e:"💪",cal:50,lv:"Beginner",dur:600,muscle:"Chest"},
+  {id:2,n:"Squats",k:"ಸ್ಕ್ವಾಟ್ಸ್",sets:3,reps:20,e:"🦵",cal:60,lv:"Beginner",dur:720,muscle:"Legs"},
+  {id:3,n:"Plank",k:"ಪ್ಲ್ಯಾಂಕ್",sets:3,reps:30,e:"🧘",cal:40,lv:"Intermediate",dur:480,muscle:"Core"},
+  {id:4,n:"Jumping Jacks",k:"ಜಂಪಿಂಗ್ ಜ್ಯಾಕ್ಸ್",sets:3,reps:25,e:"⚡",cal:70,lv:"Beginner",dur:600,muscle:"Full Body"},
+  {id:5,n:"Pull Ups",k:"ಪುಲ್ ಅಪ್ಸ್",sets:3,reps:10,e:"🏋️",cal:80,lv:"Advanced",dur:900,muscle:"Back"},
+  {id:6,n:"Burpees",k:"ಬರ್ಪೀಸ್",sets:3,reps:12,e:"🔥",cal:100,lv:"Advanced",dur:900,muscle:"Full Body"},
+  {id:7,n:"Lunges",k:"ಲಂಜಸ್",sets:3,reps:15,e:"🚶",cal:55,lv:"Beginner",dur:600,muscle:"Legs"},
+  {id:8,n:"Mountain Climbers",k:"ಮೌಂಟನ್ ಕ್ಲೈಂಬರ್ಸ್",sets:3,reps:20,e:"⛰️",cal:65,lv:"Intermediate",dur:600,muscle:"Core"},
+];
+
+const TIPS=[
+  {time:"6:00 AM",e:"🌅",title:"Morning Warm-Up",k:"ಬೆಳಗಿನ ವಾರ್ಮ್-ಅಪ್",tip:"Do 5 min stretching before any exercise.",tip_k:"ವ್ಯಾಯಾಮ ಮೊದಲು 5 ನಿಮಿಷ ಸ್ಟ್ರೆಚ್ ಮಾಡಿ.",dur:300,how:"Stand straight → touch toes → rotate arms → neck rolls → done!"},
+  {time:"7:00 AM",e:"💧",title:"Drink Water First",k:"ಮೊದಲು ನೀರು ಕುಡಿಯಿರಿ",tip:"Drink 2 glasses water on empty stomach.",tip_k:"ಖಾಲಿ ಹೊಟ್ಟೆಗೆ 2 ಲೋಟ ನೀರು.",dur:120,how:"Wake up → drink 2 glasses water → wait 30 min → eat breakfast"},
+  {time:"8:00 AM",e:"🍳",title:"Healthy Breakfast",k:"ಆರೋಗ್ಯ ತಿಂಡಿ",tip:"Eat protein-rich breakfast.",tip_k:"ಪ್ರೋಟೀನ್ ಹೆಚ್ಚಿರುವ ತಿಂಡಿ ತಿನ್ನಿ.",dur:1200,how:"Best choices: Idli+sambar, Egg+toast, Poha, Dosa+chutney"},
+  {time:"10:00 AM",e:"🚶",title:"Short Walk",k:"ಚಿಕ್ಕ ನಡಿಗೆ",tip:"Take a 10-minute walk.",tip_k:"10 ನಿಮಿಷ ನಡಿಗೆ ಮಾಡಿ.",dur:600,how:"Leave chair → walk outside → breathe fresh air → return"},
+  {time:"12:00 PM",e:"🍛",title:"Balanced Lunch",k:"ಸಮತೋಲಿತ ಊಟ",tip:"Eat rice + dal + vegetables.",tip_k:"ಅನ್ನ + ಬೇಳೆ + ತರಕಾರಿ ತಿನ್ನಿ.",dur:1800,how:"Half plate rice → quarter dal → quarter vegetables → small curd"},
+  {time:"3:00 PM",e:"🍌",title:"Healthy Snack",k:"ಆರೋಗ್ಯ ತಿಂಡಿ",tip:"Eat fruits or nuts instead of chips.",tip_k:"ಹಣ್ಣು ಅಥವಾ ಕಾಯಿ ತಿನ್ನಿ.",dur:600,how:"Avoid chips/biscuits → eat banana, apple, peanuts, or buttermilk"},
+  {time:"5:00 PM",e:"🏃",title:"Evening Run",k:"ಸಂಜೆ ಓಟ",tip:"30 min evening exercise.",tip_k:"30 ನಿಮಿಷ ಸಂಜೆ ವ್ಯಾಯಾಮ.",dur:1800,how:"Warm up 5min → run/walk 20min → cool down 5min → stretch"},
+  {time:"7:00 PM",e:"🥗",title:"Light Dinner",k:"ಹಗುರ ಭೋಜನ",tip:"Eat light dinner before 8 PM.",tip_k:"8 ಗಂಟೆ ಮೊದಲು ಊಟ.",dur:1500,how:"Chapati + sabzi or soup + salad. Avoid heavy rice at night."},
+  {time:"9:00 PM",e:"🧘",title:"Meditation",k:"ಧ್ಯಾನ",tip:"10 min meditation before sleep.",tip_k:"ನಿದ್ರೆ ಮೊದಲು 10 ನಿಮಿಷ ಧ್ಯಾನ.",dur:600,how:"Sit quietly → close eyes → breathe slowly → think positive → relax"},
+  {time:"10:00 PM",e:"😴",title:"Sleep on Time",k:"ಸಮಯಕ್ಕೆ ಮಲಗಿ",tip:"Sleep 7-8 hours daily.",tip_k:"ದಿನಕ್ಕೆ 7-8 ಗಂಟೆ ನಿದ್ರೆ.",dur:28800,how:"No phone 30min before sleep → dim lights → drink warm milk → sleep"},
+];
+
+// ──────────────────────────────────────────────────────────
+// STATE (Load from localStorage)
+// ──────────────────────────────────────────────────────────
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem('hr_state')||'{}'); }catch(e){ return {}; }
+}
+function saveState(){
+  localStorage.setItem('hr_state', JSON.stringify(STATE));
+}
+
+const defaults={
+  mood:null,steps:6842,sleep:7,water:0,
+  foodLog:[], // [{id,qty,time}]
+  doneWorkouts:[], // [id]
+  runHistory:[], // [{plan,dist,cal,date}]
+  doneTips:[], // [idx]
+  streak:7,
+  bmiW:72,bmiH:170,
+  woFilter:'All',mealFilter:'All',
+};
+const STATE={...defaults,...loadState()};
+
+// ──────────────────────────────────────────────────────────
+// NAVIGATION
+// ──────────────────────────────────────────────────────────
+let currentTab='home';
+function goTo(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+tab).classList.add('active');
+  document.getElementById('nb-'+tab).classList.add('active');
+  currentTab=tab;
+  if(tab==='home') renderHome();
+  if(tab==='food') renderFoodList();
+  if(tab==='run') renderRunPlans();
+  if(tab==='workout') renderWorkouts();
+  if(tab==='tips') renderTips();
+  if(tab==='tools') renderTools();
+}
+
+// ──────────────────────────────────────────────────────────
+// UTILS
+// ──────────────────────────────────────────────────────────
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const lvColor=lv=>lv==='Beginner'?'var(--green)':lv==='Intermediate'?'var(--yellow)':'var(--red)';
+const lvBg=lv=>lv==='Beginner'?'rgba(0,232,122,.12)':lv==='Intermediate'?'rgba(255,200,64,.12)':'rgba(255,64,96,.12)';
+
+function totalCalEaten(){
+  return STATE.foodLog.reduce((s,e)=>{const f=FOODS.find(x=>x.id===e.id);return s+(f?f.cal*e.qty:0);},0);
+}
+function totalCalBurned(){
+  return STATE.doneWorkouts.reduce((s,id)=>{const w=WORKOUTS.find(x=>x.id===id);return s+(w?w.cal:0);},0)+runCalBurnedTotal();
+}
+function runCalBurnedTotal(){
+  return STATE.runHistory.reduce((s,r)=>s+r.cal,0);
+}
+
+// ──────────────────────────────────────────────────────────
+// HOME
+// ──────────────────────────────────────────────────────────
+function renderHome(){
+  const eaten=Math.round(totalCalEaten());
+  const burned=Math.round(totalCalBurned());
+  document.getElementById('h-cal-eaten').textContent=eaten;
+  document.getElementById('h-cal-burned').textContent=burned;
+  document.getElementById('h-water').textContent=`${STATE.water}/8`;
+  document.getElementById('h-steps').textContent=STATE.steps.toLocaleString();
+  const net=eaten-burned;
+  document.getElementById('h-net').textContent=`${net} kcal`;
+  document.getElementById('h-net-bar').style.width=`${Math.min(100,(net/2000)*100)}%`;
+  document.getElementById('h-net-bar').style.background=net>2000?'var(--red)':'linear-gradient(to right,var(--yellow),var(--orange))';
+  document.getElementById('h-net-label').textContent=net>2000?`⚠️ ${net-2000} over!`:`${2000-net} remaining`;
+
+  const s=STATE.sleep;
+  document.getElementById('h-sleep-val').textContent=`${s}h`;
+  document.getElementById('h-sleep-label').textContent=s>=7?'✓ Great sleep! ಚೆನ್ನಾಗಿ ಮಲಗಿದ್ದೀರಿ':'⚠️ Need more rest. ಇನ್ನಷ್ಟು ಮಲಗಿ';
+  document.getElementById('h-sleep-label').style.color=s>=7?'var(--green)':'var(--red)';
+
+  document.getElementById('h-steps-lbl').textContent=`${STATE.steps.toLocaleString()}/10,000`;
+  document.getElementById('h-steps-bar').style.width=`${Math.min(100,(STATE.steps/10000)*100)}%`;
+
+  // Mood
+  if(STATE.mood){
+    document.querySelectorAll('.mood-btn').forEach(b=>{
+      b.classList.toggle('active',b.dataset.mood===STATE.mood);
+    });
+    const ml=document.getElementById('mood-label');
+    ml.style.display='block';ml.textContent=`✓ Mood: ${STATE.mood} logged!`;
+  }
+
+  // Schedule
+  const sl=document.getElementById('sched-list');
+  sl.innerHTML=TIPS.slice(0,5).map((t,i)=>`
+    <div class="sched-row" onclick="goTo('tips')">
+      <div class="sched-dot" style="background:${['var(--red)','var(--blue)','var(--yellow)','var(--green)','var(--orange)'][i]}"></div>
+      <div style="flex:1"><div class="f12 fw6">${t.title}</div><div class="f10 text3">${t.time} · ⏱${fmt(t.dur)}</div></div>
+      <div class="f10 text-orange">›</div>
+    </div>`).join('');
+
+  // Header
+  document.getElementById('hdr-streak').textContent=`🔥${STATE.streak}d`;
+}
+
+function setMood(btn){
+  STATE.mood=btn.dataset.mood;
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const ml=document.getElementById('mood-label');
+  ml.style.display='block';ml.textContent=`✓ Mood: ${STATE.mood} logged!`;
+  saveState();checkAchievements();
+}
+
+function setSleep(v){
+  STATE.sleep=parseFloat(v);
+  document.getElementById('h-sleep-val').textContent=`${v}h`;
+  const ok=parseFloat(v)>=7;
+  document.getElementById('h-sleep-label').textContent=ok?'✓ Great sleep! ಚೆನ್ನಾಗಿ ಮಲಗಿದ್ದೀರಿ':'⚠️ Need more rest. ಇನ್ನಷ್ಟು ಮಲಗಿ';
+  document.getElementById('h-sleep-label').style.color=ok?'var(--green)':'var(--red)';
+  saveState();checkAchievements();
+}
+
+function addSteps(n){
+  STATE.steps=Math.min(10000,STATE.steps+n);
+  renderHome();saveState();
+}
+
+// ──────────────────────────────────────────────────────────
+// FOOD
+// ──────────────────────────────────────────────────────────
+let mealFilter='All';
+function setMealFilter(f,el){
+  mealFilter=f;STATE.mealFilter=f;
+  document.querySelectorAll('#meal-pills .pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderFoodList();saveState();
+}
+
+function renderFoodList(){
+  const q=(document.getElementById('food-search')?.value||'').toLowerCase();
+  const filtered=FOODS.filter(f=>(mealFilter==='All'||f.t===mealFilter)&&(f.n.toLowerCase().includes(q)||f.k.includes(q)));
+  document.getElementById('food-list').innerHTML=filtered.map(f=>`
+    <div class="food-item">
+      <div class="food-emoji">${f.e}</div>
+      <div class="food-info">
+        <div class="food-name">${f.n}</div>
+        <div class="food-sub">${f.k} · ${f.s}</div>
+        <div class="food-cal">${f.cal} kcal · P:${f.p}g C:${f.c}g F:${f.f}g</div>
+      </div>
+      <div class="food-add" onclick="openAddFood(${f.id})">+</div>
+    </div>`).join('');
+  renderFoodLog();renderFoodSummary();
+}
+
+function renderFoodSummary(){
+  const cal=Math.round(totalCalEaten());
+  const p=STATE.foodLog.reduce((s,e)=>{const f=FOODS.find(x=>x.id===e.id);return s+(f?f.p*e.qty:0);},0);
+  const c=STATE.foodLog.reduce((s,e)=>{const f=FOODS.find(x=>x.id===e.id);return s+(f?f.c*e.qty:0);},0);
+  document.getElementById('f-cal').textContent=cal;
+  document.getElementById('f-prot').textContent=Math.round(p)+'g';
+  document.getElementById('f-carb').textContent=Math.round(c)+'g';
+  document.getElementById('f-bar').style.width=`${Math.min(100,(cal/2000)*100)}%`;
+  document.getElementById('f-bar').style.background=cal>2000?'var(--red)':'linear-gradient(to right,var(--yellow),var(--orange))';
+  document.getElementById('f-goal-lbl').textContent=cal>2000?`⚠️ ${cal-2000} over!`:`${2000-cal} left`;
+}
+
+function renderFoodLog(){
+  const log=STATE.foodLog;
+  const card=document.getElementById('food-log-card');
+  if(!log.length){card.style.display='none';return;}
+  card.style.display='block';
+  document.getElementById('food-log-list').innerHTML=log.map((e,i)=>{
+    const f=FOODS.find(x=>x.id===e.id);
+    if(!f) return '';
+    return `<div class="log-item">
+      <div style="font-size:22px">${f.e}</div>
+      <div style="flex:1"><div class="f13 fw6">${f.n} ×${e.qty}</div><div class="f10 text3">${e.time} · ${Math.round(f.cal*e.qty)} kcal</div></div>
+      <div class="log-remove" onclick="removeFood(${i})">✕</div>
+    </div>`;
+  }).join('');
+}
+
+let addFoodTarget=null,addQtyVal=1;
+function openAddFood(id){
+  const f=FOODS.find(x=>x.id===id);
+  addFoodTarget=f; addQtyVal=1;
+  document.getElementById('modal-emoji').textContent=f.e;
+  document.getElementById('modal-name').textContent=f.n;
+  document.getElementById('modal-info').textContent=`${f.cal} kcal per ${f.s}`;
+  document.getElementById('modal-qty').textContent=1;
+  document.getElementById('modal-total').textContent=`= ${f.cal} kcal`;
+  document.getElementById('add-modal').classList.add('open');
+}
+function adjQty(d){
+  addQtyVal=Math.max(0.5,+(addQtyVal+d).toFixed(1));
+  document.getElementById('modal-qty').textContent=addQtyVal;
+  document.getElementById('modal-total').textContent=`= ${Math.round(addFoodTarget.cal*addQtyVal)} kcal`;
+}
+function closeModal(){document.getElementById('add-modal').classList.remove('open');}
+function confirmAdd(){
+  const now=new Date();
+  const time=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  STATE.foodLog.push({id:addFoodTarget.id,qty:addQtyVal,time});
+  saveState();closeModal();renderFoodList();renderFoodSummary();checkAchievements();
+  if(currentTab==='home') renderHome();
+}
+function removeFood(i){
+  STATE.foodLog.splice(i,1);saveState();renderFoodList();renderFoodSummary();
+  if(currentTab==='home') renderHome();
+}
+
+// ──────────────────────────────────────────────────────────
+// RUNNING
+// ──────────────────────────────────────────────────────────
+let runInterval=null,runSecs=0,runPlan=null,runRunning=false,runFinished=false;
+
+function renderRunPlans(){
+  document.getElementById('run-plan-list').innerHTML=RUN_PLANS.map(p=>`
+    <div class="plan-card" onclick="startRunPlan(${p.id})">
+      <div class="plan-emoji">${p.e}</div>
+      <div class="plan-info">
+        <div class="plan-name">${p.n}</div>
+        <div class="plan-sub">${p.k}</div>
+        <div class="f11 text3 mt4">${p.desc}</div>
+        <div class="plan-meta">
+          <span class="plan-tag text-red">⏱${fmt(p.dur)}</span>
+          <span class="plan-tag text-green">📍${p.dist}km</span>
+          <span class="plan-tag text-yellow">🔥${p.cal}kcal</span>
+        </div>
+      </div>
+      <div class="btn btn-primary btn-sm">Start</div>
+    </div>`).join('');
+  renderRunHistory();
+}
+
+function startRunPlan(id){
+  runPlan=RUN_PLANS.find(p=>p.id===id);
+  runSecs=0;runRunning=false;runFinished=false;
+  document.getElementById('run-plans').style.display='none';
+  document.getElementById('run-active').style.display='block';
+  document.getElementById('run-done-msg').style.display='none';
+  document.getElementById('run-plan-name').textContent=`${runPlan.e} ${runPlan.n} · ${runPlan.k}`;
+  document.getElementById('run-play-btn').textContent='▶ Start';
+  document.getElementById('run-play-btn').style.background='rgba(0,232,122,.2)';
+  document.getElementById('run-play-btn').style.borderColor='var(--green)';
+  document.getElementById('run-play-btn').style.color='var(--green)';
+  updateRunDisplay();
+}
+
+function toggleRun(){
+  if(runFinished) return;
+  runRunning=!runRunning;
+  const btn=document.getElementById('run-play-btn');
+  if(runRunning){
+    btn.textContent='⏸ Pause';
+    btn.style.background='rgba(255,64,96,.2)';btn.style.borderColor='var(--red)';btn.style.color='var(--red)';
+    runInterval=setInterval(()=>{
+      runSecs++;
+      updateRunDisplay();
+      if(runSecs>=runPlan.dur){ clearInterval(runInterval);runRunning=false;runFinished=true;finishRunAuto(); }
+    },1000);
+  } else {
+    clearInterval(runInterval);
+    btn.textContent='▶ Resume';
+    btn.style.background='rgba(0,232,122,.2)';btn.style.borderColor='var(--green)';btn.style.color='var(--green)';
+  }
+}
+
+function updateRunDisplay(){
+  const dist=runPlan?+(runPlan.dist*(runSecs/runPlan.dur)).toFixed(2):0;
+  const kcal=Math.round(dist*60);
+  const pace=runSecs>0?(dist/(runSecs/60)).toFixed(1):'0.0';
+  document.getElementById('run-timer').textContent=fmt(runSecs);
+  document.getElementById('run-dist').textContent=dist.toFixed(2);
+  document.getElementById('run-kcal').textContent=kcal;
+  document.getElementById('run-pace').textContent=pace;
+  document.getElementById('run-prog').style.width=`${Math.min(100,(runSecs/runPlan.dur)*100)}%`;
+}
+
+function finishRunAuto(){
+  document.getElementById('run-done-msg').style.display='block';
+}
+function finishRun(){
+  STATE.runHistory.push({plan:runPlan.n,dist:runPlan.dist,cal:runPlan.cal,date:new Date().toLocaleDateString()});
+  saveState();stopRun();checkAchievements();
+}
+function stopRun(){
+  clearInterval(runInterval);runRunning=false;runSecs=0;runPlan=null;runFinished=false;
+  document.getElementById('run-active').style.display='none';
+  document.getElementById('run-plans').style.display='block';
+  renderRunHistory();
+}
+
+function renderRunHistory(){
+  const h=STATE.runHistory;
+  const card=document.getElementById('run-hist-card');
+  if(!h.length){card.style.display='none';return;}
+  card.style.display='block';
+  document.getElementById('run-hist-list').innerHTML=h.slice().reverse().map(r=>`
+    <div class="hist-item">
+      <div><div class="f13 fw6">${r.plan}</div><div class="f10 text3">${r.date}</div></div>
+      <div style="text-align:right"><div class="ff fw7 text-green">${r.dist}km</div><div class="f10 text-yellow">${r.cal}kcal</div></div>
+    </div>`).join('');
+}
+
+// ──────────────────────────────────────────────────────────
+// WORKOUT
+// ──────────────────────────────────────────────────────────
+let woInterval=null,woSecs=0,woCurrent=null,woRunning=false;
+let woFilter='All';
+
+function setWoFilter(f,el){
+  woFilter=f;
+  document.querySelectorAll('#s-workout .pills .pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderWorkouts();
+}
+
+function renderWorkouts(){
+  const done=STATE.doneWorkouts;
+  const totalCal=done.reduce((s,id)=>{const w=WORKOUTS.find(x=>x.id===id);return s+(w?w.cal:0);},0);
+  document.getElementById('wo-done-count').textContent=`${done.length}/${WORKOUTS.length}`;
+  document.getElementById('wo-total-cal').textContent=totalCal;
+
+  const filtered=woFilter==='All'?WORKOUTS:WORKOUTS.filter(w=>w.lv===woFilter);
+  document.getElementById('wo-list').innerHTML=filtered.map(w=>{
+    const d=done.includes(w.id);
+    return `<div class="wo-card" style="${d?'border-color:rgba(0,232,122,.25);background:rgba(0,232,122,.04)':''}">
+      <div class="wo-header">
+        <div class="wo-icon" style="${d?'background:rgba(0,232,122,.15)':''}">${d?'✅':w.e}</div>
+        <div style="flex:1">
+          <div class="f14 fw7 ff">${w.n}</div>
+          <div class="f10 text3">${w.k} · ${w.muscle}</div>
+          <div class="f10 text3 mt4">${w.sets}×${w.reps} · ⏱${fmt(w.dur)} · 🔥${w.cal}kcal</div>
+        </div>
+        <div class="wo-level ff" style="background:${lvBg(w.lv)};color:${lvColor(w.lv)}">${w.lv}</div>
+      </div>
+      ${!d?`<button class="btn btn-primary btn-full mt10" onclick="startWo(${w.id})">▶ Start Timer · ಟೈಮರ್ ಶುರು (${fmt(w.dur)})</button>`:''}
+    </div>`;
+  }).join('');
+}
+
+function startWo(id){
+  const w=WORKOUTS.find(x=>x.id===id);
+  woCurrent=w;woSecs=w.dur;woRunning=true;
+  document.getElementById('wo-active').style.display='block';
+  document.getElementById('wo-done-msg').style.display='none';
+  document.getElementById('wo-active-name').textContent=`${w.e} ${w.n} · ${w.k}`;
+  document.getElementById('wo-play-btn').textContent='⏸ Pause';
+  document.getElementById('wo-play-btn').style.color='var(--red)';
+  clearInterval(woInterval);
+  woInterval=setInterval(()=>{
+    woSecs--;
+    document.getElementById('wo-timer').textContent=fmt(woSecs);
+    if(woSecs<=0){ clearInterval(woInterval);woRunning=false;doneWo(); }
+  },1000);
+  document.getElementById('wo-timer').textContent=fmt(woSecs);
+  document.getElementById('s-workout').scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleWo(){
+  const btn=document.getElementById('wo-play-btn');
+  woRunning=!woRunning;
+  if(woRunning){
+    btn.textContent='⏸ Pause';btn.style.color='var(--red)';
+    woInterval=setInterval(()=>{
+      woSecs--;document.getElementById('wo-timer').textContent=fmt(woSecs);
+      if(woSecs<=0){clearInterval(woInterval);woRunning=false;doneWo();}
+    },1000);
+  } else {
+    clearInterval(woInterval);btn.textContent='▶ Resume';btn.style.color='var(--green)';
+  }
+}
+
+function doneWo(){
+  document.getElementById('wo-done-msg').style.display='block';
+  document.getElementById('wo-done-cal').textContent=`+${woCurrent.cal} kcal burned!`;
+  if(!STATE.doneWorkouts.includes(woCurrent.id)) STATE.doneWorkouts.push(woCurrent.id);
+  saveState();checkAchievements();renderWorkouts();
+  if(currentTab==='home') renderHome();
+}
+function stopWo(){clearInterval(woInterval);document.getElementById('wo-active').style.display='none';}
+function closeWo(){stopWo();document.getElementById('wo-done-msg').style.display='none';}
+
+// ──────────────────────────────────────────────────────────
+// TIPS
+// ──────────────────────────────────────────────────────────
+let tipTimers={};
+function renderTips(){
+  document.getElementById('tips-list').innerHTML=TIPS.map((t,i)=>{
+    const done=STATE.doneTips.includes(i);
+    return `<div class="tip-card" id="tip-card-${i}" style="${done?'border-color:rgba(0,232,122,.2);background:rgba(0,232,122,.04)':''}">
+      <div class="tip-header" onclick="toggleTip(${i})">
+        <div class="tip-icon-wrap">${done?'✅':t.e}</div>
+        <div style="flex:1">
+          <div class="f14 fw7 ff">${t.title}</div>
+          <div class="f10 text3">${t.k}</div>
+          <div class="flex gap8 mt4">
+            <span class="f10 text-orange">🕐 ${t.time}</span>
+            <span class="f10 text-blue">⏱ ${fmt(t.dur)}</span>
+            ${tipTimers[i]?.active?'<span class="f10 fw7" style="color:var(--red)">● RUNNING</span>':''}
+            ${done?'<span class="f10 fw7 text-green">✓ DONE</span>':''}
+          </div>
+        </div>
+        <div class="f14 text3" id="tip-arrow-${i}" style="transition:transform .2s">›</div>
+      </div>
+      <div class="tip-body" id="tip-body-${i}">
+        <div style="background:rgba(255,112,64,.08);border:1px solid rgba(255,112,64,.15);border-radius:10px;padding:10px 12px;margin-bottom:10px">
+          <div class="f12 text2">${t.tip}</div>
+          <div class="f11 text3 mt4">${t.tip_k}</div>
+        </div>
+        <div class="tip-how"><b>📌 How to do it (ಹೇಗೆ ಮಾಡಬೇಕು):</b><br/>${t.how}</div>
+        <div style="text-align:center">
+          <div class="f11 text3 mb6">⏱ Timer · ${fmt(t.dur)} total</div>
+          <div class="ff fw9 mt4 mb8" style="font-size:42px;font-variant-numeric:tabular-nums" id="tip-timer-${i}">${done?'✓ Done!':fmt(t.dur)}</div>
+          ${!done?`<div style="height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:12px">
+            <div style="height:100%;border-radius:99px;background:linear-gradient(to right,var(--orange),var(--red));transition:width 1s" id="tip-prog-${i}" data-total="${t.dur}" data-cur="${t.dur}"></div>
+          </div>
+          <div class="flex gap8" style="justify-content:center">
+            <button class="btn btn-primary" id="tip-play-${i}" onclick="toggleTipTimer(${i},${t.dur})">▶ Start Timer</button>
+            <button class="btn btn-ghost btn-sm" onclick="resetTipTimer(${i},${t.dur})">↺</button>
+          </div>`:`<button class="btn btn-ghost btn-sm" onclick="resetTipTimer(${i},${t.dur})">↺ Repeat</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTip(i){
+  const body=document.getElementById('tip-body-'+i);
+  const arrow=document.getElementById('tip-arrow-'+i);
+  const open=body.classList.toggle('open');
+  arrow.style.transform=open?'rotate(90deg)':'none';
+}
+
+function toggleTipTimer(i,total){
+  const tt=tipTimers[i]||{active:false,secs:total};
+  if(tt.active){
+    clearInterval(tt.iv);tt.active=false;tipTimers[i]=tt;
+    const btn=document.getElementById('tip-play-'+i);
+    if(btn){btn.textContent='▶ Resume';}
+  } else {
+    tt.active=true;tipTimers[i]=tt;
+    const btn=document.getElementById('tip-play-'+i);
+    if(btn){btn.textContent='⏸ Pause';btn.style.background='rgba(255,64,96,.2)';btn.style.border='1px solid var(--red)';btn.style.color='var(--red)';}
+    tt.iv=setInterval(()=>{
+      tt.secs--;tipTimers[i]=tt;
+      const el=document.getElementById('tip-timer-'+i);
+      const pg=document.getElementById('tip-prog-'+i);
+      if(el) el.textContent=fmt(tt.secs);
+      if(pg) pg.style.width=`${100-(tt.secs/total)*100}%`;
+      if(tt.secs<=0){
+        clearInterval(tt.iv);tt.active=false;
+        if(!STATE.doneTips.includes(i)){STATE.doneTips.push(i);saveState();checkAchievements();}
+        renderTips();
+      }
+    },1000);
+  }
+}
+
+function resetTipTimer(i,total){
+  if(tipTimers[i]){clearInterval(tipTimers[i].iv);}
+  tipTimers[i]={active:false,secs:total};
+  STATE.doneTips=STATE.doneTips.filter(x=>x!==i);
+  saveState();renderTips();
+  // Re-open the expanded tip
+  setTimeout(()=>{toggleTip(i);},50);
+}
+
+// ──────────────────────────────────────────────────────────
+// TOOLS
+// ──────────────────────────────────────────────────────────
+function renderTools(){
+  renderWater();renderBMI();renderAchievements();
+}
+
+// WATER
+function renderWater(){
+  const w=STATE.water;
+  document.getElementById('t-water').textContent=`${w}/8`;
+  document.getElementById('t-water-bar').style.width=`${(w/8)*100}%`;
+  const msg=document.getElementById('t-water-msg');
+  msg.style.display=w>=8?'block':'none';
+  const grid=document.getElementById('glass-grid');
+  grid.innerHTML=Array.from({length:8},(_,i)=>`
+    <button class="glass-btn${i<w?' filled':''}" onclick="setWater(${i+1})">${i<w?'💧':'🫙'}</button>`).join('');
+  // Sync home
+  document.getElementById('h-water').textContent=`${w}/8`;
+}
+
+function setWater(n){
+  STATE.water=n;saveState();renderWater();checkAchievements();
+  if(currentTab==='home') renderHome();
+}
+
+// BMI
+let bmiW=STATE.bmiW||72,bmiH=STATE.bmiH||170;
+function adjBmi(type,d){
+  if(type==='w'){bmiW=Math.max(30,bmiW+d);document.getElementById('bmi-w').textContent=bmiW;STATE.bmiW=bmiW;}
+  else{bmiH=Math.max(100,bmiH+d);document.getElementById('bmi-h').textContent=bmiH;STATE.bmiH=bmiH;}
+  renderBMI();saveState();
+}
+function renderBMI(){
+  const bmi=+(bmiW/((bmiH/100)**2)).toFixed(1);
+  document.getElementById('bmi-num').textContent=bmi;
+  let cat,color;
+  if(bmi<18.5){cat='Underweight · ಕಡಿಮೆ ತೂಕ';color='var(--blue)';}
+  else if(bmi<25){cat='Normal · ಸಾಮಾನ್ಯ';color='var(--green)';}
+  else if(bmi<30){cat='Overweight · ಹೆಚ್ಚು ತೂಕ';color='var(--yellow)';}
+  else{cat='Obese · ಸ್ಥೂಲಕಾಯ';color='var(--red)';}
+  document.getElementById('bmi-cat').textContent=cat;
+  document.getElementById('bmi-cat').style.color=color;
+  document.getElementById('bmi-num').style.color=color;
+  document.getElementById('bmi-result').style.background=color.replace(')',', 0.1)').replace('var(','rgba(').replace('--blue','0,200,255').replace('--green','0,232,122').replace('--yellow','255,200,64').replace('--red','255,64,96');
+  document.getElementById('bmi-result').style.borderColor=color.replace(')',', 0.3)').replace('var(','rgba(').replace('--blue','0,200,255').replace('--green','0,232,122').replace('--yellow','255,200,64').replace('--red','255,64,96');
+  // Calorie needs
+  const base=Math.round(bmiW*22);
+  document.getElementById('cal-lose').textContent=`${Math.round(base*0.85)} kcal`;
+  document.getElementById('cal-maint').textContent=`${base} kcal`;
+  document.getElementById('cal-gain').textContent=`${Math.round(base*1.15)} kcal`;
+}
+
+// ACHIEVEMENTS
+const ACHIEVEMENTS=[
+  {icon:'🔥',t:'7 Day Streak',k:'7 ದಿನ ಸತತ',check:()=>STATE.streak>=7},
+  {icon:'💪',t:'First Workout',k:'ಮೊದಲ ವ್ಯಾಯಾಮ',check:()=>STATE.doneWorkouts.length>0},
+  {icon:'💧',t:'Hydration Hero',k:'ನೀರು ಕುಡಿದ ವೀರ',check:()=>STATE.water>=8},
+  {icon:'🍽️',t:'Food Tracker',k:'ಆಹಾರ ದಾಖಲಿಸಿದ',check:()=>STATE.foodLog.length>0},
+  {icon:'🏃',t:'First Run',k:'ಮೊದಲ ಓಟ',check:()=>STATE.runHistory.length>0},
+  {icon:'😴',t:'Sleep Well',k:'ಚೆನ್ನಾಗಿ ಮಲಗಿದ',check:()=>STATE.sleep>=7},
+  {icon:'💡',t:'Tips Follower',k:'ಸಲಹೆ ಪಾಲಿಸಿದ',check:()=>STATE.doneTips.length>0},
+  {icon:'😊',t:'Mood Logger',k:'ಮನಸ್ಸು ದಾಖಲಿಸಿದ',check:()=>!!STATE.mood},
+];
+
+function renderAchievements(){
+  document.getElementById('ach-list').innerHTML=ACHIEVEMENTS.map(a=>{
+    const done=a.check();
+    return `<div class="ach-item" style="${done?'':'opacity:.4'}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-info"><div class="ach-title">${a.t}</div><div class="ach-sub">${a.k}</div></div>
+      ${done?'<div class="ach-star">⭐</div>':''}
+    </div>`;
+  }).join('');
+}
+
+function checkAchievements(){
+  // Could add notification logic here
+}
+
+// ──────────────────────────────────────────────────────────
+// HEART RATE ANIMATION
+// ──────────────────────────────────────────────────────────
+setInterval(()=>{
+  const hr=70+Math.floor(Math.random()*15);
+  document.getElementById('hdr-hr').textContent=`❤️${hr}`;
+},3000);
+
+// ──────────────────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────────────────
+renderHome();
+renderFoodList();
+renderRunPlans();
+renderWorkouts();
+renderTips();
+renderTools();
+renderBMI();
+
+// Restore sleep slider
+document.querySelector('#s-home input[type=range]').value=STATE.sleep;
+
+</script>
+</body>
+</html>
